@@ -13,6 +13,11 @@ class Calculator:
 
 
 
+    def _validate_input(self, value):
+        """Reject input values outside the inclusive supported range."""
+        if value < -1000000 or value > 1000000:
+            raise InvalidInputException("Input value must be between -1000000 and 1000000")
+
     def add(self, a, b):
         """Add two numbers.
 
@@ -26,6 +31,8 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        self._validate_input(a)
+        self._validate_input(b)
         return a + b
 
     def subtract(self, a, b):
@@ -41,6 +48,8 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        self._validate_input(a)
+        self._validate_input(b)
         return a - b
 
     def multiply(self, a, b):
@@ -56,6 +65,8 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        self._validate_input(a)
+        self._validate_input(b)
         return a * b
 
     def divide(self, a, b):
@@ -72,6 +83,8 @@ class Calculator:
             InvalidInputException: If any input is outside valid range
             ValueError: If b is zero
         """
+        self._validate_input(a)
+        self._validate_input(b)
         if b == 0:
             raise ValueError("Cannot divide by zero")
         return a / b
